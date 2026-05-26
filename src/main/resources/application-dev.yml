@@ -1,0 +1,73 @@
+spring:
+  redis:
+    #uri: redis://default:R35ltqZhMIR36VATYIA1KZ9BqbKSHzwn@redis-13520.crce276.ap-south-1-3.ec2.cloud.redislabs.com:13520 # ye pehle commond ke sath wsl mai dalke hai ki sab sahi hai fir yaha dalte hai
+    host: redis-13520.crce276.ap-south-1-3.ec2.cloud.redislabs.com
+    port: 13520
+    password : R35ltqZhMIR36VATYIA1KZ9BqbKSHzwn
+
+    # isse apne application ko ye pata chal jaega ki kis reddis server se connect hona hai
+  data:
+      mongodb:
+        uri: mongodb+srv://toushi24:24102005akki@cluster0.i9abaje.mongodb.net/?appName=Cluster0
+        database : journaldb
+        auto-index-creation : true
+  mail :
+          host: smtp.gmail.com
+          port: 587
+          username : toushinizami@gmail.com
+          password : gazf nxts badt eegy
+          properties :
+            mail:
+              smtp:
+                auth : true
+                starttls :
+                  enable : true
+
+  kafka:
+    bootstrap-servers: kafka-33f484c9-toushinizami-535b.c.aivencloud.com:25000
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+    consumer:
+      group-id: weekly-sentiment-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      properties:
+        spring.json.trusted.packages: net.engineeringdigest.journalApp.model
+
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-256   # ✅ FIXED (IMPORTANT)
+      sasl.jaas.config: org.apache.kafka.common.security.scram.ScramLoginModule required username="avnadmin" password="AVNS_dey_BbRR3IVeXU5goLW";
+      session.timeout.ms: 45000
+
+
+
+server :
+  port : 8081
+#  servlet:
+#    context-path: /app
+
+weather:
+  api:
+    key: 9e2c90effa408ae166f420c75109fe03
+
+    # weather_api_key : uhyffoyouigg esa bhi ya  # apikey : hvlyvviuqgufq       koi bhi name kese bhi de sakte hai udhar ref dena rahega bus
+
+logging :
+  level:
+#    root : OFF    isee pure app ke hi logs print nai honge
+    net:
+      engineeringdigest:
+        journalApp:
+          service:
+            userservice: OFF # iski jagah agar koi logs likhoge jese debug to vo aur usse jyada level wale logs print hoenge jese agar eroor likh diya to usse jyada wala to koi log nahi hai to bus error log hi print hoege
+# logging ke liye xml sabse jyada use ki jati hai to par thodi mushkil rehti hai
+# ✅ logback.xml is name se and logback default logging system hai spring boot ka
+
+
+

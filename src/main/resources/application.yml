@@ -1,0 +1,32 @@
+
+# ye ek markup language hai not the traditional ones types isme tags use nahi hote hai intendation ka use hota hai and isko .yml and .yaml dono name se save kar sakte hai
+# human redable code hota hai iska full form hota hai yaml = yaml ain't markup language  pom.ml y aur .propeties teeno ka kam same hi hai
+# agar dono ko rakhe aur app ko run kare to .properties ko priority di jaegi  ye sab cheeze terminal se bhi kar sakte ho usko sabse jyada priority milegi
+# terminal pe likhne ka trika hai -- property = value intelli j mai config mai jake bhi ye kar sakte hai vo bhi vahi karega terminal se hi
+
+##spring:
+# data:
+#    mongodb:
+#      uri: mongodb+srv://toushi24:24102005akki@cluster0.i9abaje.mongodb.net/?appName=Cluster0
+#      database : journaldb
+#      auto-index-creation : true
+#
+#server :
+#  port : 8081
+#  servlet :
+#    context-path : /app
+#
+
+# jab alag alag profiles use kar rahe ho to ye main profile hoti hai matLAB YE TO CHALEGI HI to isme define karn ahiota hai ki konsi use karoge
+
+spring :
+  profiles:
+    active: dev
+
+  # ek tarika ye ek hota hai system config mai jake environment variables mai daldo spring profile active = falana usme fir main application.yml ka kam nahi rahega usko delete kar sakte hai
+
+  # ek tarika hota hai jar banate time command line tool mai hi likh ke dedo spring profile active = falana  appliction.properties wali format ke sath likhate hai uppar wali jo mehtod hai usme bhi
+
+  # active mai , lagake dono likh sakte hai ye bhi kam karga par zyaada tar iska koi sense nahi banta hai
+
+    # esa bhi karsakte hai ki profile ke hisab se bhi bean banana hai ya nahi iske loye  us class ke uppar @Profile("dev") anno lagana hoga
