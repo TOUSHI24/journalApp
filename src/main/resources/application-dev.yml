@@ -45,7 +45,22 @@ spring:
       sasl.jaas.config: org.apache.kafka.common.security.scram.ScramLoginModule required username="avnadmin" password="AVNS_dey_BbRR3IVeXU5goLW";
       session.timeout.ms: 45000
 
-
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23lizkDfWBWYl538pP
+            client-secret: 2d3b3b141ef1010e013d108ba82f891c6e5d92ec
+            scope:
+              - email
+              - profile
+          google:
+            client-id: 368022617823-rvieqp1879cprp37u24nftshljas9hef.apps.googleusercontent.com
+            client-secret: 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
+            scope:
+              - email
+              - profile
 
 server :
   port : 8081

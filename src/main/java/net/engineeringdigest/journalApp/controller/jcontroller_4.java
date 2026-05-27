@@ -1,5 +1,6 @@
 package net.engineeringdigest.journalApp.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import net.engineeringdigest.journalApp.entity.User;
 import net.engineeringdigest.journalApp.entity.journalentry;
 import net.engineeringdigest.journalApp.service.Userservice;
@@ -27,6 +28,7 @@ public class jcontroller_4 {
     @Autowired
     private Userservice userservice;
 
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     public ResponseEntity<journalentry> createentryofuser(@RequestBody journalentry myentry) {
 
@@ -48,6 +50,7 @@ public class jcontroller_4 {
 //
 //    }
 
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping
     public ResponseEntity<List<journalentry>> getalljournlentryofuser() {
 
@@ -64,6 +67,7 @@ public class jcontroller_4 {
     }
 
 
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("id/{myid}")
     public ResponseEntity<journalentry> getJournalEntryById(@PathVariable ObjectId myid) {
 
@@ -81,6 +85,7 @@ public class jcontroller_4 {
     }
 
 
+    @SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("id/{myid}")
     public ResponseEntity<?> deletejournalentry(@PathVariable ObjectId myid) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -90,6 +95,7 @@ public class jcontroller_4 {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("id/{myid}")
     public ResponseEntity<?> updatejournalentry(@PathVariable ObjectId myid, @RequestBody journalentry newentry) {
 

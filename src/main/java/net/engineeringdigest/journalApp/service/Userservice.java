@@ -77,7 +77,7 @@ public class Userservice {
      return userrepos.findById(id) ;
  }
 
- public User findbyusername(String username)
+ public  User findbyusername(String username)
  {
      return userrepos.findByUsername(username) ;
  }

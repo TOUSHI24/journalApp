@@ -62,3 +62,14 @@ public class JwtUtil {
 
 
 }
+//JWT Util class ek helper/service class hoti hai jo:
+//JWT token ko create, validate aur read karti hai.
+//Simple words me:
+
+//👉 JWT se related saara kaam isi class me hota hai.
+//🔥 JWT Util ke main kaam
+//Function	Kaam
+//generateToken()	Token banana
+//extractUsername()	Token se username nikalna
+//validateToken()	Token valid hai ya nahi
+//isTokenExpired()	Expire hua ya nahi

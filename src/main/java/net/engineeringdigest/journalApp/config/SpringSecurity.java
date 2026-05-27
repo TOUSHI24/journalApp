@@ -58,7 +58,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -91,15 +90,30 @@ public class SpringSecurity {
                 .authenticationProvider(authenticationProvider())   // 🔥 yaha authentication set hua
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/public/**").permitAll()
+                        // OAuth2 endpoints allow karo
+                        .requestMatchers(
+                                "/oauth2/**",
+                                "/login/**"
+                        ).permitAll()
                         .requestMatchers("/journal/**", "/user/**").authenticated()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll() // ye isliye likha hai kyuki swagger ko spring sequrity block kardeti to inendpoint ko permit kiya
                         .anyRequest().authenticated())
-//                .httpBasic(Customizer.withDefaults())
+//                .httpBasic(Customizer.withDefaults()) ye jwt lagane ke bad basic auth hataya
+                // OAuth2 login enable
+                .oauth2Login(oauth -> oauth
+                        .defaultSuccessUrl("/public/login-success", true)// ye line batati hai ki user login successful ho jane ke bad is url pe bhejna
+                )
                 .csrf(AbstractHttpConfigurer::disable) // cross site request forgery  Attack me attacker tumhare browser ka use karke tumhari identity ke saath unwanted request bhej deta hai ye defaultly enable hota hai ise disable kar sakte hai
                 .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS) // Session disable some app do mix basic auth with session management matlab har bar id pass dene par session create kar dega this is not ideal behaviour
-                )
-                .addFilterBefore(jwtfilter, UsernamePasswordAuthenticationFilter.class)
+                        session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Session disable some app do mix basic auth with session management matlab har bar id pass dene par session create kar dega this is not ideal behaviour
+                )// oauth 2 ke time stateless se hatake if req pe set kiua kyuki 1. OAuth request save  2. GitHub redirect  3. Callback pe request verifyYe temporarily session me save hota hai. Stateless mode me save hi nahi hota.
+                .addFilterBefore(jwtfilter, UsernamePasswordAuthenticationFilter.class)//Spring Security me already bohot filters hote hain. tum bol rahe ho  Mera JWT filter, UsernamePasswordAuthenticationFilter se pehle chalna chahiye.”
+                // ese isliye kyuki traditioanlly ye usernam..... filter chalta hai par jwt mai username password ata hi nhi hai to kya karte hai ki jwt filter pehle laga dete hai to fir user validate ho jata hai aur upaf ki zarurat hi nhi padti
                 .build();
 
     }

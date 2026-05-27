@@ -25,16 +25,16 @@ public class JwtFilter extends OncePerRequestFilter{
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
-        String authorizationHeader = request.getHeader("Authorization");
+        String authorizationHeader = request.getHeader("Authorization");//Header read.
         String username = null;
         String jwt = null;
-        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) { //Token extract.
             jwt = authorizationHeader.substring(7);
             username = jwtUtil.extractUsername(jwt);
         }
         if (username != null) {
             UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-            if (jwtUtil.validateToken(jwt)) {
+            if (jwtUtil.validateToken(jwt)) {//Check: expired ? valid? tampered?
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(auth);
@@ -43,3 +43,59 @@ public class JwtFilter extends OncePerRequestFilter{
         chain.doFilter(request, response);
     }
 }
+// ye har req mai token check karta hai
+// 4. JWT filter activate hota hai
+//Filter:
+//header padhta hai
+//token nikalta hai
+//validate karta hai
+//user authenticate karta hai
+
+
+
+
+//teen cheeze of token
+//1. Header
+//
+//Batata hai:
+//
+//token type = JWT
+//kaunsa algorithm use hua
+//
+//Example:
+//
+//{
+//  "alg": "HS256",
+//  "typ": "JWT"
+//}
+//2. Payload
+//
+//Actual data hota hai:
+//
+//username
+//roles
+//expiry
+//claims
+//
+//Example:
+//
+//{
+//  "sub": "toushi",
+//  "exp": 123456789
+//}
+//3. Signature
+//
+//Security part 🔐
+//
+//Ye verify karta hai:
+//
+//token tampered to nahi
+//valid server ne hi banaya hai
+//
+//Secret key + header + payload se banta hai.
+//
+//🎯 Simple summary
+//Part	Kaam
+//Header	Token info
+//Payload	User data
+//Signature	Security/verification
